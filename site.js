@@ -1,5 +1,20 @@
-/* Saatler, slayt gösterisi ve yıl */
+/* Saatler, slayt gösterisi, yıl ve yukarı çık oku */
 (function () {
+	// Yukarı çık oku: aşağı inince belirir
+	var yukari = document.createElement('button');
+	yukari.type = 'button';
+	yukari.className = 'yukari';
+	yukari.setAttribute('aria-label', 'Back to top');
+	yukari.innerHTML = '&uarr;';
+	document.body.appendChild(yukari);
+	function okGuncelle() { yukari.classList.toggle('gorunur', window.scrollY > 400); }
+	window.addEventListener('scroll', okGuncelle, { passive: true });
+	okGuncelle();
+	yukari.addEventListener('click', function () {
+		var azHareket = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		window.scrollTo({ top: 0, behavior: azHareket ? 'auto' : 'smooth' });
+	});
+
 	// Saatler (24 saat, HH:MM)
 	var saatler = document.querySelectorAll('[data-saat-dilimi]');
 	function saatGuncelle() {
