@@ -1,0 +1,253 @@
+/* Derin Güngör — minimal black-and-white */
+
+/* ---------- Temel ---------- */
+:root {
+	--siyah: #000;
+	--beyaz: #fff;
+	--gri: #767676;
+	--font: "Trebuchet MS", "Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", Tahoma, sans-serif;
+	--bosluk: 32px;
+	--metin-genislik: 680px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+	margin: 0;
+	background: var(--beyaz);
+	color: var(--siyah);
+	font-family: var(--font);
+	font-size: 16px;
+	line-height: 1.55;
+}
+
+a { color: var(--siyah); text-decoration: none; }
+a:hover, a:focus { text-decoration: underline; }
+
+img, video, iframe { max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3, h4 { font-weight: normal; line-height: 1.25; margin: 0 0 0.6em; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1.05rem; }
+
+p { margin: 0 0 1em; }
+
+hr { border: 0; border-top: 1px solid var(--siyah); margin: 2em 0; }
+
+::selection { background: var(--siyah); color: var(--beyaz); }
+
+/* ---------- Üst kısım ---------- */
+.site-header {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+	align-items: baseline;
+	gap: 12px 32px;
+	padding: var(--bosluk);
+}
+
+.site-header .saatler { justify-self: start; }
+.site-header .site-nav { justify-self: end; }
+.site-header .site-nav ul { flex-wrap: wrap; justify-content: flex-end; }
+.site-header .saatler { flex-wrap: wrap; }
+
+.site-title { font-size: 1.15rem; text-align: center; letter-spacing: 0.02em; }
+
+.site-nav ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	gap: 24px;
+}
+
+.site-nav .current-menu-item > a,
+.site-nav .current-menu-parent > a,
+.site-nav .current_page_item > a,
+.site-nav .aktif > a { text-decoration: underline; }
+
+/* ---------- Ana alan ---------- */
+.site-main {
+	padding: 0 var(--bosluk) calc(var(--bosluk) * 2);
+	min-height: 70vh;
+}
+
+.sayfa-basligi { margin: 24px 0 40px; }
+
+.metin {
+	max-width: var(--metin-genislik);
+}
+
+.metin a { text-decoration: underline; }
+.metin .arastirma-liste { margin-top: 0; }
+
+.metin img, .metin figure { margin: 2em 0; }
+
+.metin .alignwide, .metin .alignfull {
+	max-width: none;
+	width: 100%;
+}
+
+figcaption, .wp-element-caption {
+	font-size: 0.85rem;
+	color: var(--gri);
+	margin-top: 8px;
+}
+
+.ust-bilgi {
+	color: var(--gri);
+	font-size: 0.9rem;
+	margin: -0.4em 0 2em;
+}
+
+/* ---------- Proje ızgarası ---------- */
+.proje-izgara {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 48px 32px;
+}
+
+.proje-kart a { display: block; }
+.proje-kart a:hover { text-decoration: none; }
+.proje-kart a:hover .proje-adi { text-decoration: underline; }
+
+.proje-gorsel {
+	aspect-ratio: 4 / 3;
+	background: #f2f2f2;
+	overflow: hidden;
+	margin-bottom: 12px;
+}
+
+.proje-gorsel img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.proje-adi { display: block; }
+.proje-alt { display: block; color: var(--gri); font-size: 0.9rem; }
+
+/* ---------- Tek proje ---------- */
+.proje-tekil .metin { max-width: 960px; }
+.proje-tekil .one-cikan { margin: 0 0 40px; }
+
+/* ---------- Araştırma listesi ---------- */
+.arastirma-liste {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	max-width: 900px;
+	border-top: 1px solid var(--siyah);
+}
+
+.arastirma-liste li {
+	display: grid;
+	grid-template-columns: 110px 1fr;
+	gap: 24px;
+	padding: 14px 0;
+	border-bottom: 1px solid var(--siyah);
+}
+
+.arastirma-liste .tarih { color: var(--gri); }
+.arastirma-liste .ozet { color: var(--gri); font-size: 0.9rem; margin: 4px 0 0; }
+
+/* ---------- Gezinme ---------- */
+.geri { display: inline-block; margin-top: 48px; }
+
+.sayfalama { margin-top: 48px; display: flex; gap: 16px; }
+
+/* ---------- Alt kısım ---------- */
+.site-footer {
+	padding: var(--bosluk);
+	font-size: 0.85rem;
+	color: var(--gri);
+}
+
+/* ---------- CV ---------- */
+.cv { max-width: 860px; }
+.cv h2 { font-size: 1rem; margin: 48px 0 12px; }
+.cv .cv-ust { color: var(--gri); }
+.cv .cv-profil { max-width: 680px; margin-top: 24px; }
+.cv-liste li { grid-template-columns: 150px 1fr; }
+.cv-liste .ozet + .cv-madde { margin-top: 8px; }
+.cv-madde { margin: 6px 0 0; padding-left: 0; font-size: 0.92rem; list-style: none; }
+.cv-madde li { display: block; padding: 0; border: 0; margin-bottom: 10px; }
+
+/* ---------- Saatler ---------- */
+.saatler {
+	display: flex;
+	gap: 20px;
+	color: var(--gri);
+	font-size: 0.9rem;
+	font-variant-numeric: tabular-nums;
+}
+.saatler [data-saat-dilimi] { color: var(--siyah); }
+
+/* ---------- Slayt gösterisi ---------- */
+.slayt { max-width: 760px; margin: 8px auto 72px; }
+
+.slayt-kare {
+	position: relative;
+	aspect-ratio: 16 / 9;
+	background: #f2f2f2;
+	overflow: hidden;
+}
+
+.slayt-oge {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.8s ease, visibility 0.8s;
+}
+.slayt-oge.aktif { opacity: 1; visibility: visible; }
+.slayt-oge:hover { text-decoration: none; }
+
+.slayt-oge img { width: 100%; height: 100%; object-fit: cover; }
+
+.slayt-yazi {
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	background: var(--beyaz);
+	padding: 10px 16px 10px 0;
+}
+
+.slayt-kontrol {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin-top: 12px;
+	font-variant-numeric: tabular-nums;
+}
+.slayt-kontrol button {
+	background: none;
+	border: 0;
+	padding: 0;
+	font: inherit;
+	color: var(--siyah);
+	cursor: pointer;
+}
+.slayt-kontrol button:hover { text-decoration: underline; }
+
+/* ---------- Haberler ---------- */
+.haberler { max-width: 760px; margin: 0 auto; }
+.haberler h2 { margin-bottom: 20px; }
+
+/* ---------- Mobil ---------- */
+@media (max-width: 900px) {
+	.proje-izgara { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+	:root { --bosluk: 20px; }
+	.proje-izgara { grid-template-columns: 1fr; }
+	.arastirma-liste li { grid-template-columns: 1fr; gap: 2px; }
+	.site-nav ul { gap: 16px; }
+	.site-header { grid-template-columns: 1fr; justify-items: center; }
+	.site-header .site-title { order: -1; }
+	.site-header .saatler, .site-header .site-nav { justify-self: center; }
+	.slayt-kare { aspect-ratio: 4 / 3; }
+}
