@@ -4,6 +4,7 @@
 /projects/project-one/ /project-one 301
 /projects/project-two/ /project-two 301
 /projects/project-three/ /project-three 301
-/research/flow-and-form/ /flow-and-form 301
+/research/flow-and-form/ /research 301
+/flow-and-form /research 301
 /projects/* /projects 301
 /research/* /research 301
