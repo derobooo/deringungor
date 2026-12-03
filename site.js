@@ -15,6 +15,11 @@
 		window.scrollTo({ top: 0, behavior: azHareket ? 'auto' : 'smooth' });
 	});
 
+	// Ana sayfa: üst şeridin yüksekliği (slayt ekranın kalanını doldursun)
+	var ust = document.querySelector('.site-header');
+	function ustOlc() { if (ust) document.documentElement.style.setProperty('--ust-yukseklik', ust.offsetHeight + 'px'); }
+	ustOlc(); window.addEventListener('resize', ustOlc);
+
 	// Saatler (24 saat, HH:MM)
 	var saatler = document.querySelectorAll('[data-saat-dilimi]');
 	function saatGuncelle() {
