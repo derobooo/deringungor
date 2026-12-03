@@ -320,3 +320,32 @@ figcaption, .wp-element-caption {
 }
 .yukari.gorunur { opacity: 1; visibility: visible; }
 .yukari:hover, .yukari:focus-visible { background: var(--siyah); color: var(--beyaz); }
+
+/* ---------- Ana sayfa: tam ekran slayt ---------- */
+.ana .site-header {
+	position: absolute;
+	top: 0; left: 0; right: 0;
+	z-index: 2;
+}
+.ana .site-header > * { background: rgba(255, 255, 255, 0.9); padding: 4px 8px; }
+.ana .site-header .saatler { margin-left: -8px; }
+.ana .site-header .site-nav { margin-right: -8px; }
+.ana .site-main { padding: 0; }
+.ana .slayt { max-width: none; margin: 0; position: relative; height: 100vh; height: 100svh; }
+.ana .slayt-kare { aspect-ratio: auto; height: 100%; }
+.ana .slayt-yazi { left: var(--bosluk); bottom: var(--bosluk); padding: 10px 16px; }
+.ana .slayt-kontrol {
+	position: absolute;
+	right: var(--bosluk);
+	bottom: var(--bosluk);
+	margin: 0;
+	background: var(--beyaz);
+	padding: 10px 16px;
+	z-index: 1;
+}
+.ana .haberler { padding: 72px var(--bosluk) calc(var(--bosluk) * 2); }
+@media (max-width: 600px) {
+	.ana .slayt-kare { aspect-ratio: auto; }
+	.ana .slayt-yazi { bottom: calc(var(--bosluk) + 56px); }
+	.ana .site-header > * { margin: 0 !important; }
+}
