@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200">
+<rect width="1600" height="1200" fill="#f2f2f2"/>
+<g fill="none" stroke="#000" stroke-width="3">
+<rect x="400" y="250" width="800" height="600"/><line x1="800" y1="250" x2="800" y2="620"/><line x1="400" y1="560" x2="700" y2="560"/><line x1="900" y1="620" x2="1200" y2="620"/><path d="M700 560 a100 100 0 0 1 100 -100"/><line x1="560" y1="850" x2="660" y2="850" stroke="#f2f2f2" stroke-width="7"/><path d="M560 850 a100 100 0 0 0 100 -100" stroke-width="2"/><line x1="430" y1="900" x2="1170" y2="900" stroke-width="1.5"/>
+</g>
+<text x="60" y="1140" font-family="Trebuchet MS, sans-serif" font-size="34" fill="#767676">Placeholder image</text>
+</svg>
