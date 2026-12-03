@@ -2,30 +2,25 @@
 
 Derin Güngör — kişisel portfolyo sitesi. Düz HTML/CSS, Cloudflare Workers üzerinde yayınlanır (her push'ta otomatik).
 
-## Yapı
+Tüm sayfalar ana dizinde, klasör yok (yalnızca `images/`). Adresler `.html` olmadan çalışır: `cv.html` → deringungor…/cv
 
-```
-public/
-  index.html                 ana sayfa (slayt + haberler)
-  projects/index.html        proje listesi
-  projects/<proje>/index.html  tek proje sayfası
-  research/index.html        araştırma listesi
-  research/<yazi>/index.html   tek araştırma sayfası
-  cv/index.html              CV
-  404.html                   bulunamadı sayfası
-  style.css                  tüm tasarım
-  js/site.js                 saatler + slayt
-  images/                    görseller (images/<proje>/cover.jpg)
-wrangler.jsonc               Cloudflare ayarı (public/ klasörünü yayınlar)
-```
+| Dosya | Sayfa |
+|---|---|
+| index.html | Ana sayfa (slayt + haberler) |
+| projects.html | Proje listesi |
+| project-one.html … | Tek proje sayfaları |
+| research.html | Araştırma listesi |
+| flow-and-form.html | Tek araştırma sayfası |
+| cv.html | CV |
+| 404.html | Bulunamadı sayfası |
+| style.css | Tasarım |
+| site.js | Saatler + slayt |
+| images/ | Görseller: `images/<proje>-cover.jpg`, `images/<proje>-01.jpg` |
 
-## Yeni proje eklemek
+## Yeni proje
+1. `project-one.html`'i kopyala, adını değiştir (ör. `zero-house.html` → adres `/zero-house`).
+2. Başlığı, alt bilgiyi, metni düzenle; görselleri `images/zero-house-cover.jpg` olarak yükle ve `<!-- <img ...> -->` satırlarının yorum işaretlerini kaldır.
+3. `projects.html`'e kart, istersen `index.html`'e slayt ekle (slayt sayısını güncelle).
 
-1. `public/projects/project-one/` klasörünü kopyala, adını değiştir (ör. `zero-house`).
-2. İçindeki `index.html`'de başlığı, alt bilgiyi ve metni düzenle.
-3. Görselleri `public/images/zero-house/` içine koy, `<!-- <img ...> -->` satırlarının yorum işaretini kaldır.
-4. `public/projects/index.html`'e bir kart, istersen `public/index.html`'e bir slayt ekle (slayt sayısını da güncelle).
-
-## Haber eklemek
-
-`public/index.html` içindeki `<section class="haberler">` listesine en üste yeni bir `<li>` ekle.
+## Haber
+`index.html` içindeki `<section class="haberler">` listesinin en üstüne yeni `<li>` ekle.
